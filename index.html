@@ -1,379 +1,133 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NURCARS — Rasmiy Avtokonsalting | Kredit va Foizsiz Bo'lib To'lash</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURCARS — Rasmiy Avtokonsalting</title>
+<style>
+:root{--bg:#0a0a0c;--card:#141418;--inp:#1e1e24;--red:#e50914;--red2:#ff1e29;--txt:#fff;--mut:#9ca3af;--brd:#272730}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+header{background:rgba(10,10,12,.95);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:99;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px;color:#fff;text-decoration:none}.logo span{color:var(--red)}
+nav{display:flex;gap:20px}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;text-transform:uppercase}nav a:hover{color:var(--red)}
+.btn{background:var(--red);color:#fff;border:none;padding:12px 22px;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.btn:hover{background:var(--red2)}
+.hero{padding:70px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;border-bottom:1px solid var(--brd);background:radial-gradient(circle at top right,rgba(229,9,20,.18),transparent 50%)}
+.badge{display:inline-block;background:rgba(229,9,20,.15);color:var(--red);border:1px solid rgba(229,9,20,.4);padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;margin-bottom:15px}
+.hero h1{font-size:44px;line-height:1.15;margin-bottom:18px}.hero p{color:var(--mut);margin-bottom:25px}
+.hcard{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:35px 25px;text-align:center}
+section{padding:60px 5%}.sh{text-align:center;margin-bottom:35px}.sh h2{font-size:32px;margin-bottom:8px}.sh p{color:var(--mut)}
+.fbar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.fbtn{background:var(--card);color:var(--mut);border:1px solid var(--brd);padding:9px 18px;border-radius:25px;cursor:pointer;font-weight:600}
+.fbtn.active,.fbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cimg{height:180px;background:#1c1c22;position:relative}.cimg img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.8);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;border-left:3px solid var(--red)}
+.cbody{padding:18px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between}
+.ctitle{font-size:19px;font-weight:700;margin-bottom:6px}.cspecs{font-size:13px;color:var(--mut);margin-bottom:12px}
+.cprice{font-size:21px;font-weight:800;color:var(--red);margin-bottom:14px}.cprice span{font-size:12px;color:var(--mut);display:block;font-weight:400}
+.cwrap{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px}
+.fg{margin-bottom:20px}.fg label{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600;font-size:14px}.fg label span{color:var(--red)}
+select,input[type=text],input[type=tel]{width:100%;padding:12px;background:var(--inp);border:1px solid var(--brd);border-radius:8px;color:#fff;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mbtn{padding:11px;background:var(--inp);border:1px solid var(--brd);color:#fff;border-radius:8px;cursor:pointer;font-weight:600;text-align:center}
+.mbtn.active{background:rgba(229,9,20,.2);border-color:var(--red)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mobtn{padding:10px;background:var(--inp);border:1px solid var(--brd);color:#fff;border-radius:6px;cursor:pointer;font-weight:600}
+.mobtn.active{background:var(--red);border-color:var(--red)}
+.rbox{background:#0d0d10;border:1px solid var(--brd);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.rrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1f1f26;font-size:14px}
+.rrow.hi{border-bottom:none;margin-top:8px;padding-top:12px;border-top:1px dashed var(--red)}.mpay{font-size:26px;font-weight:800;color:var(--red)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ccard{background:var(--card);border:1px solid var(--brd);padding:22px;border-radius:12px;text-align:center}.ccard a{color:#fff;font-size:19px;font-weight:700;text-decoration:none}
+footer{background:#060608;border-top:1px solid var(--brd);padding:25px 5%;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:850px){.hero,.cwrap{grid-template-columns:1fr}.hero h1{font-size:32px}nav{display:none}}
+</style>
+</head>
+<body>
 
-    <!-- ================================================================= -->
-    <!-- 1. TELEGRAM BOT SOZLAMALARI (SHU YERGA O'Z RAQAMLARINGIZNI YOZING) -->
-    <!-- ================================================================= -->
-    <script>
-        const TELEGRAM_BOT_TOKEN = "9190897862:AAHitINyKT5wGY3YpQJewajptQaZ5gHt268"; 
-        const TELEGRAM_CHAT_ID = "-5305392481"; 
-    </script>
-    <!-- ================================================================= -->
+<header>
+<a href="#" class="logo">NUR<span>CARS</span></a>
+<nav><a href="#avtomobillar">Avtomobillar</a><a href="#kalkulyator">Kredit va 0% Rassrochka</a><a href="#aloqa">Aloqa</a></nav>
+<div style="display:flex;align-items:center;gap:15px">
+<a href="tel:+998770002772" style="color:#fff;text-decoration:none;font-weight:700">📞 +998 77 000 27 72</a>
+<a href="#kalkulyator" class="btn">Ariza qoldirish</a>
+</div>
+</header>
 
-    <style>
-        :root {
-            --bg-dark: #0a0a0c;
-            --bg-card: #141418;
-            --bg-input: #1e1e24;
-            --primary-red: #e50914;
-            --primary-red-hover: #ff1e29;
-            --text-main: #ffffff;
-            --text-muted: #9ca3af;
-            --border-color: #272730;
-        }
+<section class="hero">
+<div>
+<div class="badge">RASMIY AVTOKONSALTING • TOSHKENT</div>
+<h1>Orzuingizdagi avtomobil <span style="color:var(--red)">1 kunda</span> sizniki.</h1>
+<p>BYD, Leapmotor, Changan, Zeekr hamda Chevrolet avtomobillari kafolat bilan. Naqd, avtokredit (boshlang'ich 20% dan) va <strong>0% foizsiz bo'lib to'lash</strong> xizmatlari mavjud.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#avtomobillar" class="btn">Avtoparkni ko'rish</a>
+<a href="tel:+998770002772" class="btn" style="background:transparent;border:1px solid var(--brd)">📞 Qo'ng'iroq qilish</a>
+</div>
+</div>
+<div class="hcard">
+<div style="color:var(--red);font-weight:700;font-size:13px;margin-bottom:8px">TOP TAKLIF • 0% RASSROCHKA</div>
+<h2 style="font-size:28px;margin-bottom:8px">BYD SONG PLUS CHAMPION</h2>
+<p style="color:var(--mut);margin-bottom:18px">605 km yurish zaxirasi • 0-100 km/soat: 7.9 sek</p>
+<div style="font-size:24px;font-weight:800;margin-bottom:18px">365 000 000 so'm</div>
+<button onclick="selCar('BYD Song Plus Champion')" class="btn" style="width:100%">Oylik to'lovni hisoblash</button>
+</div>
+</section>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            scroll-behavior: smooth;
-        }
+<section id="avtomobillar">
+<div class="sh"><h2>Avtomobillar katalogi</h2><p>Modelni tanlang va oylik to'lovini aniq hisoblang</p></div>
+<div class="fbar">
+<button class="fbtn active" onclick="fCars('ALL',this)">Barchasi</button>
+<button class="fbtn" onclick="fCars('BYD',this)">BYD</button>
+<button class="fbtn" onclick="fCars('Leapmotor',this)">Leapmotor</button>
+<button class="fbtn" onclick="fCars('Changan',this)">Changan</button>
+<button class="fbtn" onclick="fCars('Zeekr',this)">Zeekr</button>
+<button class="fbtn" onclick="fCars('Chevrolet',this)">Chevrolet</button>
+</div>
+<div class="grid" id="cGrid"></div>
+</section>
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+<section id="kalkulyator" style="background:#0d0d10;border-top:1px solid var(--brd)">
+<div class="sh"><h2>Kredit va Foizsiz Bo'lib To'lash Kalkulyatori</h2><p>Boshlang'ich to'lov va muddatni belgilang</p></div>
+<div class="cwrap">
+<div>
+<div class="fg"><label>To'lov turini tanlang:</label>
+<div class="modes">
+<div class="mbtn active" id="mZero" onclick="setMode('zero')">0% Foizsiz Rassrochka</div>
+<div class="mbtn" id="mCred" onclick="setMode('credit')">Avtokredit (Yillik 22%)</div>
+</div>
+</div>
+<div class="fg"><label>Avtomobilni tanlang:</label><select id="cSel" onchange="calc()"></select></div>
+<div class="fg"><label>Boshlang'ich to'lov: <span id="dLbl">30%</span></label><input type="range" id="dRng" min="20" max="70" step="5" value="30" oninput="calc()"></div>
+<div class="fg"><label>To'lov muddati (oy):</label>
+<div class="months">
+<button type="button" class="mobtn" onclick="setMo(12,this)">12 oy</button>
+<button type="button" class="mobtn active" onclick="setMo(24,this)">24 oy</button>
+<button type="button" class="mobtn" onclick="setMo(36,this)">36 oy</button>
+<button type="button" class="mobtn" onclick="setMo(60,this)">60 oy</button>
+</div>
+</div>
+</div>
+<div class="rbox">
+<div>
+<h3 style="margin-bottom:12px">Hisob-kitob natijasi</h3>
+<div class="rrow"><span style="color:var(--mut)">Avtomobil narxi:</span><strong id="rPrc">0 so'm</strong></div>
+<div class="rrow"><span style="color:var(--mut)">Boshlang'ich to'lov:</span><strong id="rDwn">0 so'm</strong></div>
+<div class="rrow"><span style="color:var(--mut)">Qolgan summa:</span><strong id="rRem">0 so'm</strong></div>
+<div class="rrow"><span style="color:var(--mut)">Shart turi:</span><strong id="rTyp" style="color:#22c55e">0% Foizsiz</strong></div>
+<div class="rrow hi"><span>Oylik to'lov:</span><span class="mpay" id="rMon">0 so'm</span></div>
+</div>
+<form id="oForm" onsubmit="sendTg(event)" style="margin-top:20px">
+<div class="fg" style="margin-bottom:10px"><input type="text" id="cName" placeholder="Ismingizni kiriting" required></div>
+<div class="fg" style="margin-bottom:12px"><input type="tel" id="cPhone" placeholder="+998 90 123 45 67" required></div>
+<button type="submit" class="btn" id="sBtn" style="width:100%">Ariza qoldirish</button>
+</form>
+</div>
+</div>
+</section>
 
-        header {
-            background: rgba(10, 10, 12, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--text-main);
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: var(--primary-red);
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
-        }
-
-        nav a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-red);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .phone-link {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .phone-link span {
-            color: var(--primary-red);
-        }
-
-        .btn-red {
-            background-color: var(--primary-red);
-            color: #fff;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.3s, transform 0.2s;
-            display: inline-block;
-            text-align: center;
-        }
-
-        .btn-red:hover {
-            background-color: var(--primary-red-hover);
-            transform: translateY(-2px);
-        }
-
-        .hero {
-            padding: 80px 5%;
-            background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.18), transparent 50%),
-                        linear-gradient(180deg, #0a0a0c 0%, #111115 100%);
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(229, 9, 20, 0.15);
-            color: var(--primary-red);
-            border: 1px solid rgba(229, 9, 20, 0.4);
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            font-weight: 800;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 17px;
-            margin-bottom: 30px;
-            max-width: 580px;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: #fff;
-            border: 1px solid var(--border-color);
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary-red);
-            color: var(--primary-red);
-        }
-
-        .hero-card {
-            background: linear-gradient(145deg, #18181f, #0e0e12);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-            position: relative;
-        }
-
-        .hero-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 20%; right: 20%;
-            height: 2px;
-            background: var(--primary-red);
-        }
-
-        section {
-            padding: 70px 5%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .section-header h2 {
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-        }
-
-        .filter-bar {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 35px;
-        }
-
-        .filter-btn {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 10px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary-red);
-            color: #fff;
-            border-color: var(--primary-red);
-        }
-
-        .car-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .car-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .car-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-red);
-        }
-
-        .car-img {
-            height: 190px;
-            background: #1c1c22;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .car-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .car-brand-tag {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(0, 0, 0, 0.75);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            border-left: 3px solid var(--primary-red);
-        }
-
-        .car-body {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .car-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .car-specs {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        .car-price {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--primary-red);
-            margin-bottom: 15px;
-        }
-
-        .car-price span {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 400;
-            display: block;
-        }
-
-        .calc-wrapper {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 35px;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 40px;
-        }
-
-        .form-group {
-            margin-bottom: 22px;
-        }
-
-        .form-group label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-group label span {
-            color: var(--primary-red);
-            font-weight: 700;
-        }
-
-        select, input[type="text"], input[type="tel"] {
-            width: 100%;
-            padding: 13px 15px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-        }
-
-        select:focus, input:focus {
-            border-color: var(--primary-red);
-        }
-
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary-red);
-            cursor: pointer;
-        }
-
-        .payment-modes {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+<section id="aloqa">
+<div class="sh"><h2>Biz bilan bog'laning</h2><p>Raqam ustiga bosing va darhol qo'ng'iroq qiling</p></div>
+<div class="cgrid">
+<div class="ccard"><h4 style="color:var(--mut);margin-bottom:6px">Sotuv bo'limi</h4><a href="tel:+998770002772">📞 +998 77 000 27 72</a></div>
+<div class="ccard"><h4 style="color:var(--mut);margin-bottom:6px">Kredit va Rassrochka</h4><a href="tel:+998770002772">📞 +998 77 000 27 72</a></div>
