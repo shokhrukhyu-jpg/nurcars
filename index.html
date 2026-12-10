@@ -1,194 +1,379 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUTO LUXE UZ — Premium Avtomobillar Saloni</title>
-<style>
-  :root {
-    --bg: #050507;
-    --card: #0e0e13;
-    --border: rgba(255, 255, 255, 0.09);
-    --gold: #eab308;
-    --accent: #3b82f6;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
-  body { overflow-x: hidden; background: radial-gradient(circle at 50% 0%, #172554 0%, #050507 55%); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURCARS — Rasmiy Avtokonsalting | Kredit va Foizsiz Bo'lib To'lash</title>
 
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(5, 5, 7, 0.8); backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
-  .brand { font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #fff; text-decoration: none; }
-  .brand span { color: var(--gold); }
-  .menu { display: flex; gap: 30px; }
-  .menu a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; transition: 0.3s; }
-  .menu a:hover { color: #fff; }
-  .btn-glow {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    color: #fff; padding: 12px 26px; border-radius: 8px; font-weight: 700; font-size: 14px;
-    text-decoration: none; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
-    box-shadow: 0 0 25px rgba(37, 99, 235, 0.45); transition: 0.3s; display: inline-block;
-  }
-  .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(37, 99, 235, 0.75); }
+    <!-- ================================================================= -->
+    <!-- 1. TELEGRAM BOT SOZLAMALARI (SHU YERGA O'Z RAQAMLARINGIZNI YOZING) -->
+    <!-- ================================================================= -->
+    <script>
+        const TELEGRAM_BOT_TOKEN = "9190897862:AAHitINyKT5wGY3YpQJewajptQaZ5gHt268"; 
+        const TELEGRAM_CHAT_ID = "-5305392481"; 
+    </script>
+    <!-- ================================================================= -->
 
-  .hero { max-width: 1200px; margin: 0 auto; padding: 85px 24px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 45px; align-items: center; }
-  .tag {
-    display: inline-block; padding: 6px 14px; border-radius: 4px;
-    background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.4);
-    color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px;
-  }
-  .hero h1 { font-size: 50px; font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
-  .hero h1 span { background: linear-gradient(to right, #fff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { color: var(--muted); font-size: 17px; line-height: 1.7; margin-bottom: 34px; }
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --bg-input: #1e1e24;
+            --primary-red: #e50914;
+            --primary-red-hover: #ff1e29;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: #272730;
+        }
 
-  .stage { perspective: 1000px; }
-  .card-3d {
-    background: linear-gradient(145deg, #111827, #090d16);
-    border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 24px;
-    box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(37, 99, 235, 0.2);
-    transform: rotateY(-7deg) rotateX(3deg); transition: transform 0.5s ease;
-  }
-  .card-3d:hover { transform: rotateY(0deg) rotateX(0deg); }
-  .car-banner {
-    height: 300px; border-radius: 16px;
-    background: radial-gradient(circle at center, #1e3a8a 0%, #090d16 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border: 1px solid rgba(255,255,255,0.08); text-align: center; padding: 20px;
-  }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
 
-  .sec { max-width: 1200px; margin: 0 auto; padding: 75px 24px; }
-  .sec-title { font-size: 36px; font-weight: 800; margin-bottom: 10px; }
-  .sec-sub { color: var(--muted); margin-bottom: 45px; font-size: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
-  .item {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.6); transition: all 0.35s ease;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .item:hover { transform: translateY(-8px); border-color: rgba(59, 130, 246, 0.5); box-shadow: 0 30px 60px rgba(0,0,0,0.85); }
-  .car-top {
-    height: 180px; background: linear-gradient(135deg, #0f172a, #1e293b);
-    display: flex; align-items: center; justify-content: center; flex-direction: column;
-    border-bottom: 1px solid var(--border); position: relative;
-  }
-  .year-badge { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-  .item-body { padding: 26px; }
-  .item-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
-  .item h3 { font-size: 23px; font-weight: 800; margin: 6px 0 14px; }
-  .specs { list-style: none; color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-  .specs li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; }
-  .specs b { color: #e2e8f0; }
-  .item-foot { padding: 0 26px 26px; display: flex; justify-content: space-between; align-items: center; }
-  .price { font-size: 22px; font-weight: 800; color: #fff; }
-  .btn-order { background: #fff; color: #000; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; border: none; cursor: pointer; transition: 0.2s; }
-  .btn-order:hover { background: var(--gold); }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
 
-  .order-box {
-    background: linear-gradient(145deg, #0f172a, #08080b); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 28px; padding: 50px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 45px;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.8);
-  }
-  .form-panel label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-  .form-panel input, .form-panel select {
-    width: 100%; background: #050507; border: 1px solid rgba(255,255,255,0.18); color: #fff;
-    padding: 14px 16px; border-radius: 10px; font-size: 15px; margin-bottom: 16px;
-  }
-  .form-panel input:focus, .form-panel select:focus { outline: none; border-color: var(--accent); }
-  .ok { display: none; margin-top: 15px; padding: 14px; background: rgba(16,185,129,0.15); border: 1px solid #10b981; color: #34d399; border-radius: 10px; text-align: center; font-weight: 600; }
+        header {
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-  footer { border-top: 1px solid var(--border); text-align: center; padding: 35px 20px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 850px) { .hero, .order-box { grid-template-columns: 1fr; } .menu { display: none; } .hero h1 { font-size: 36px; } .card-3d { transform: none; } }
-</style>
-</head>
-<body>
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
 
-<header>
-  <div class="nav">
-    <a href="#" class="brand">AUTO<span>LUXE</span></a>
-    <nav class="menu">
-      <a href="#avtomobillar">AVTOMOBILLAR</a>
-      <a href="#buyurtma">TEST-DRAYV</a>
-      <a href="#buyurtma">KREDIT / LIZING</a>
-    </nav>
-    <a href="#buyurtma" class="btn-glow">Ariza qoldirish</a>
-  </div>
-</header>
+        .logo span {
+            color: var(--primary-red);
+        }
 
-<section class="hero">
-  <div>
-    <div class="tag">Rasmiy Avtosalon • Toshkent</div>
-    <h1>Orzuingizdagi avtomobil <span>1 kunda</span> sizniki.</h1>
-    <p>Yangi elektromobillar va biznes-klass krossoverlar kafolat bilan. Naqd, avtokredit (boshlang‘ich 20% dan) va Trade-In (eski mashinangizni almashtirish) xizmatlari mavjud.</p>
-    <a href="#avtomobillar" class="btn-glow">Avtoparkni ko‘rish</a>
-  </div>
-  <div class="stage">
-    <div class="card-3d">
-      <div class="car-banner">
-        <div style="font-size: 13px; color: #eab308; font-weight: 800; letter-spacing: 2px;">FLAGSHIP 2026</div>
-        <div style="font-size: 32px; font-weight: 900; margin: 10px 0;">BYD SONG PLUS CHAMPION</div>
-        <div style="color: #93c5fd; font-size: 15px;">605 km yurish zaxirasi • 0-100 km/soat: 7.9 sek</div>
-      </div>
-    </div>
-  </div>
-</section>
+        nav {
+            display: flex;
+            gap: 25px;
+        }
 
-<section id="avtomobillar" class="sec">
-  <h2 class="sec-title">Sotuvdagi avtomobillar</h2>
-  <p class="sec-sub">Barcha avtomobillar bojxona rasmiylashtiruvidan o‘tgan va tayyor hujjatlarga ega.</p>
-  <div class="grid">
-    <div class="item">
-      <div>
-        <div class="car-top">
-          <span class="year-badge">2026 YIL</span>
-          <div style="font-size: 28px; font-weight: 900; letter-spacing: 1px;">CHEVROLET MONZA</div>
-          <div style="color: #94a3b8; font-size: 13px;">1.5L Atmosferik • Avtomat</div>
-        </div>
-        <div class="item-body">
-          <span class="item-cat">Komfort Sedan</span>
-          <h3>Chevrolet Monza 1.5</h3>
-          <ul class="specs">
-            <li><span>Yoqilg‘i sarfi:</span><b>5.8 L / 100 km</b></li>
-            <li><span>Uzatmalar qutisi:</span><b>6-pog‘onali AT</b></li>
-            <li><span>To‘lov turi:</span><b>Naqd / Kredit</b></li>
-          </ul>
-        </div>
-      </div>
-      <div class="item-foot">
-        <div class="price">$16 800</div>
-        <button class="btn-order" onclick="pickCar('Chevrolet Monza 1.5 ($16 800)')">TANLASH</button>
-      </div>
-    </div>
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
 
-    <div class="item">
-      <div>
-        <div class="car-top">
-          <span class="year-badge">2026 YIL</span>
-          <div style="font-size: 28px; font-weight: 900; letter-spacing: 1px;">BYD SONG PLUS</div>
-          <div style="color: #38bdf8; font-size: 13px;">EV Flagship • 605 km</div>
-        </div>
-        <div class="item-body">
-          <span class="item-cat">Elektro Krossover</span>
-          <h3>BYD Song Plus Champion</h3>
-          <ul class="specs">
-            <li><span>Quvvat zaxirasi:</span><b>605 km (CLTC)</b></li>
-            <li><span>Kamera tizimi:</span><b>360° HD ko‘rinish</b></li>
-            <li><span>Kafolat:</span><b>5 yil yoki 150 000 km</b></li>
-          </ul>
-        </div>
-      </div>
-      <div class="item-foot">
-        <div class="price">$27 500</div>
-        <button class="btn-order" onclick="pickCar('BYD Song Plus ($27 500)')">TANLASH</button>
-      </div>
-    </div>
+        nav a:hover {
+            color: var(--primary-red);
+        }
 
-    <div class="item">
-      <div>
-        <div class="car-top">
-          <span class="year-badge">2026 YIL</span>
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .phone-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phone-link span {
+            color: var(--primary-red);
+        }
+
+        .btn-red {
+            background-color: var(--primary-red);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-red:hover {
+            background-color: var(--primary-red-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 80px 5%;
+            background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.18), transparent 50%),
+                        linear-gradient(180deg, #0a0a0c 0%, #111115 100%);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(229, 9, 20, 0.15);
+            color: var(--primary-red);
+            border: 1px solid rgba(229, 9, 20, 0.4);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-bottom: 30px;
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #18181f, #0e0e12);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 20%; right: 20%;
+            height: 2px;
+            background: var(--primary-red);
+        }
+
+        section {
+            padding: 70px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-red);
+            color: #fff;
+            border-color: var(--primary-red);
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+        }
+
+        .car-img {
+            height: 190px;
+            background: #1c1c22;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-brand-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border-left: 3px solid var(--primary-red);
+        }
+
+        .car-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .car-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .car-specs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .car-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .car-price span {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+            display: block;
+        }
+
+        .calc-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group label span {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        select, input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 13px 15px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary-red);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-red);
+            cursor: pointer;
+        }
+
+        .payment-modes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
